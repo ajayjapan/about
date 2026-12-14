@@ -1,38 +1,220 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css?family=Handlee&display=swap" rel="stylesheet">
-<link rel="stylesheet" type="text/css" href="https://d4yfbdmnfubnw.cloudfront.net/background.css">
+<title>Ajay Chainani</title>
+<meta name="description" content="Ajay — software engineer. English and Japanese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #E9E7E2;
+    --paper: #FCFCFA;
+    --ink: #2A2F38;
+    --blue: #2F4FA2;
+    --red: #D0453F;
+    --rule: #B4C4D2;
+    --dot: #9FB3C4;
+    --rule-strong: #8FA5B8;
+    --label: #7F96AA;
+    --line: 40px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    background: var(--desk);
+    color: var(--ink);
+    font: 400 21px/var(--line) "Klee One", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    padding: 40px;
+    overflow-x: hidden;
+  }
+
+  .spread {
+    position: relative;
+    margin: auto;
+    display: flex;
+    align-items: stretch;
+    box-shadow: 0 1px 2px #1E232D14, 0 18px 40px -12px #1E232D29;
+  }
+
+  .page {
+    position: relative;
+    width: 590px;
+    flex-shrink: 0;
+    min-height: 844px;
+    padding: 125px 56px 80px 64px;
+    background:
+      radial-gradient(circle, var(--dot) 1.4px, transparent 1.6px) 20px 19.5px / 40px 40px,
+      repeating-linear-gradient(transparent 0 39px, var(--rule) 39px 40px) 0 0 / 100% 40px,
+      var(--paper);
+  }
+  .page--jp { background-position: 10px 19.5px, 0 0, 0 0; }
+
+  /* Header strip */
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 79px;
+    background: var(--paper);
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+  .head {
+    position: absolute;
+    top: 34px; left: 64px; right: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+  .site { color: var(--blue); text-decoration: none; }
+  .field { display: flex; align-items: flex-end; gap: 8px; }
+  .field-label {
+    font: 500 13px/16px "Zen Maru Gothic", system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    color: var(--label);
+  }
+  .field-value {
+    min-width: 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .field-value--date { min-width: 148px; }
+
+  /* Body */
+  section + section { margin-top: var(--line); }
+  h2 { font-size: inherit; font-weight: 600; line-height: inherit; }
+  ul { list-style: none; }
+  li { display: flex; }
+  .bullet {
+    width: 32px;
+    flex-shrink: 0;
+    color: var(--blue);
+    font-size: 24px;
+  }
+  .app { width: 124px; flex-shrink: 0; }
+  .desc { flex: 1; min-width: 0; }
+  section:first-of-type p { max-width: 466px; }
+  .new { padding-left: 16px; color: var(--red); font-weight: 600; white-space: nowrap; }
+  .actions p { display: flex; flex-wrap: wrap; column-gap: 10px; }
+
+  a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: underline 1px;
+    text-underline-position: from-font;
+  }
+  a:hover { color: var(--red); }
+
+  .gutter {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: calc(50% - 60px);
+    width: 120px;
+    pointer-events: none;
+    background: linear-gradient(90deg in oklab, #282D3700 0%, #282D370D 42%, #282D3721 50%, #282D370D 58%, #282D3700 100%);
+  }
+
+  /* Tablet: just the English page */
+  @media (max-width: 1259px) {
+    .page--jp, .gutter { display: none; }
+  }
+
+  /* Phone: English page fills the screen */
+  @media (max-width: 640px) {
+    body { padding: 0; display: block; background: var(--paper); }
+    .spread { box-shadow: none; display: block; margin: 0; }
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      padding: 125px 16px 80px 20px;
+      font-size: 17px;
+    }
+    .head { left: 20px; right: 16px; }
+    .bullet { width: 16px; font-size: 18px; }
+    .app { width: 92px; }
+    .new { padding-left: 8px; }
+  }
+</style>
 </head>
 <body>
 
+<div class="spread">
+  <article class="page page--en">
+    <header class="head">
+      <a class="site" href="/">ajay.jp</a>
+      <div class="field">
+        <span class="field-label">No.</span>
+        <span class="field-value">EN</span>
+      </div>
+    </header>
 
-<div class="book">
-  <div class="top-tabs tabs">
-    <a class="green-tab tab" href="https://medium.com/@ajayjapan"><div class="tab-label">Blog</div></a>
-    <a class="orange-tab tab" href="https://www.exam-words.com"><div class="tab-label">Parrot</div></a>
-  </div>
-  <div class="pages">
-  <div class="page">
-    <div class="date">June 1st, 2023</div>
-    Hi. I'm Ajay Chainani.<br>
-    I'm a freelance software engineer, who recently moved from NYC to Seattle.<br>
-    I've worked for <a href="https://500.co/">500 Startups</a> and <a href="https://www.techstars.com/">Techstars.</a><br>
-    I've been an early employee at a couple of startups.<br>
-    I've built many iOS applications and a few award winning ones (ex. <a href="https://techcrunch.com/2011/05/25/and-the-winner-of-techcrunch-disrupt-nyc-is-getaround/">Sonar</a> & <a href="https://www.macstories.net/news/apple-posts-best-of-2014-app-store-and-itunes-store-lists/">Spring</a>).<br>
-    My latest app, <a href="https://www.maile.app">MAILE</a>, uses AI to improve your email writing. Give it a try!<br>
-    I'm fluent in Japanese and English.<br>
-    Contact me for work at <a href="mailto:hello@ajayjapan.com">hello@ajayjapan.com</a>.<br>
-  </div>
-  <div class="left-tabs tabs">
-    <a class="green-tab tab" href="http://blog.ajay.jp"><div class="tab-label">Blog</div></a>
-    <a class="brown-tab tab" href="https://medium.com/@ajayjapan"><div class="tab-label">Medium</div></a>
-    <a class="orange-tab tab" href="https://www.exam-words.com"><div class="tab-label">Parrot</div></a>
-    <a class="blue-tab tab" href="http://twitter.com/ajayjapan"><div class="tab-label">Twitter</div></a>
-  </div>
-  </div>
+    <section>
+      <p>Hi, I’m Ajay — a software engineer who’s lived in New York, Seattle, Japan, Vietnam and Thailand. I’m fluent in English and Japanese, and I’ve worked with <a href="https://500.co/">500&nbsp;Startups</a> and <a href="https://www.techstars.com/">Techstars</a>.</p>
+    </section>
+
+    <section>
+      <h2>Apps</h2>
+      <ul>
+        <li><span class="bullet">・</span><span class="app"><a href="https://fantrance.com">Fantrance</a></span><span class="desc">Fans meet athletes<span class="new">← new!</span></span></li>
+        <li><span class="bullet">・</span><span class="app"><a href="https://www.maile.app">MAILE</a></span><span>AI email writing</span></li>
+        <li><span class="bullet">・</span><span class="app"><a href="https://www.macstories.net/news/apple-posts-best-of-2014-app-store-and-itunes-store-lists/">Spring</a></span><span>App Store Best of 2014</span></li>
+        <li><span class="bullet">・</span><span class="app"><a href="https://techcrunch.com/2011/05/25/and-the-winner-of-techcrunch-disrupt-nyc-is-getaround/">Sonar</a></span><span>TechCrunch Disrupt winner</span></li>
+      </ul>
+    </section>
+
+    <section class="actions">
+      <p>Say hi → <a href="mailto:hello@ajayjapan.com">hello@ajayjapan.com</a></p>
+      <p>Read my blog → <a href="https://blog.ajay.jp">blog.ajay.jp</a></p>
+      <p>Follow me → <a href="https://x.com/ajayjapan">x.com/ajayjapan</a></p>
+    </section>
+  </article>
+
+  <article class="page page--jp" lang="ja">
+    <header class="head">
+      <div class="field">
+        <span class="field-label">No.</span>
+        <span class="field-value">JP</span>
+      </div>
+      <div class="field">
+        <span class="field-label">Date</span>
+        <span class="field-value field-value--date">2026 . 12 . 14</span>
+      </div>
+    </header>
+
+    <section>
+      <p>こんにちは、ソフトウェアエンジニアの<br>アジェイです。ニューヨーク、シアトル、<br>日本、ベトナム、タイで暮らしてきました。<br>日本語と英語が話せ、<a href="https://500.co/">500&nbsp;Startups</a> や<br><a href="https://www.techstars.com/">Techstars</a> でも働いてきました。</p>
+    </section>
+
+    <section>
+      <h2>アプリ</h2>
+      <ul>
+        <li><span class="bullet">・</span><span class="app"><a href="https://fantrance.com">Fantrance</a></span><span class="desc">推しの選手とつながる<span class="new">← 最新!</span></span></li>
+        <li><span class="bullet">・</span><span class="app"><a href="https://www.maile.app">MAILE</a></span><span>AIでメール作成</span></li>
+        <li><span class="bullet">・</span><span class="app"><a href="https://www.macstories.net/news/apple-posts-best-of-2014-app-store-and-itunes-store-lists/">Spring</a></span><span>App Store ベスト 2014</span></li>
+        <li><span class="bullet">・</span><span class="app"><a href="https://techcrunch.com/2011/05/25/and-the-winner-of-techcrunch-disrupt-nyc-is-getaround/">Sonar</a></span><span>TechCrunch Disrupt 優勝</span></li>
+      </ul>
+    </section>
+
+    <section class="actions">
+      <p>連絡する → <a href="mailto:hello@ajayjapan.com">hello@ajayjapan.com</a></p>
+      <p>ブログを読む → <a href="https://blog.ajay.jp">blog.ajay.jp</a></p>
+      <p>フォローする → <a href="https://x.com/ajayjapan">x.com/ajayjapan</a></p>
+    </section>
+  </article>
+
+  <div class="gutter" aria-hidden="true"></div>
 </div>
 
 </body>
