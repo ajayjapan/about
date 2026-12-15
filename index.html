@@ -3,22 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajay Chainani</title>
+<title>Ajay</title>
+<link rel="icon" href="/favicon.ico">
 <meta name="description" content="Ajay — software engineer. English and Japanese.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&amp;family=Zen+Maru+Gothic&amp;display=swap" rel="stylesheet">
+<!-- Limit the extra font weights to the headings, labels and Japanese inline links. -->
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@700&amp;family=Zen+Maru+Gothic:wght@500;700&amp;text=ProductsプロダクトNo.Date500%C2%A0StartupsTechstars←+最新!&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --desk: #E9E7E2;
     --paper: #FCFCFA;
-    --ink: #2A2F38;
+    --ink: #51545A;
     --blue: #2F4FA2;
     --red: #D0453F;
     --rule: #B4C4D2;
     --dot: #9FB3C4;
     --rule-strong: #8FA5B8;
     --label: #7F96AA;
+    --latin: "Alegreya Sans", system-ui, sans-serif;
+    --japanese: "Zen Maru Gothic", system-ui, sans-serif;
     --line: 40px;
   }
 
@@ -30,7 +35,7 @@
     min-height: 100vh;
     background: var(--desk);
     color: var(--ink);
-    font: 400 21px/var(--line) "Klee One", system-ui, sans-serif;
+    font: 400 20px/var(--line) var(--latin);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     display: flex;
@@ -51,7 +56,7 @@
     width: 590px;
     flex-shrink: 0;
     min-height: 844px;
-    padding: 125px 56px 80px 64px;
+    padding: 130px 48px 80px 56px;
     background:
       radial-gradient(circle, var(--dot) 1.4px, transparent 1.6px) 20px 19.5px / 40px 40px,
       repeating-linear-gradient(transparent 0 39px, var(--rule) 39px 40px) 0 0 / 100% 40px,
@@ -66,52 +71,66 @@
     inset: 0 0 auto 0;
     height: 79px;
     background: var(--paper);
-    border-bottom: 1.5px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
   }
   .head {
     position: absolute;
-    top: 34px; left: 64px; right: 56px;
+    top: 34px; left: 56px; right: 48px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 500;
     line-height: 24px;
   }
-  .site { color: var(--blue); text-decoration: none; }
+  .site { font-size: 23px; font-weight: 400; text-decoration: none; }
   .field { display: flex; align-items: flex-end; gap: 8px; }
   .field-label {
-    font: 500 13px/16px "Zen Maru Gothic", system-ui, sans-serif;
+    font: 500 13px/16px var(--japanese);
     letter-spacing: 0.04em;
     color: var(--label);
   }
   .field-value {
     min-width: 56px;
+    height: 25px;
+    padding-top: 5px;
+    letter-spacing: 0.04em;
     text-align: center;
     border-bottom: 1px solid var(--rule-strong);
   }
   .field-value--date { min-width: 148px; }
 
   /* Body */
+  ul, .actions { font-size: 19px; }
+  .page--jp section { font: 400 17px/var(--line) var(--japanese); }
+  .page--jp ul, .page--jp .actions { font-size: 16px; }
+  .page--jp .app, .page--jp .actions a { font: 500 19px/var(--line) var(--latin); }
+
+  /* Keep link underlines on the rules and body text just above them. */
+  .page--en section { translate: 0 2px; }
+  .page--en section a { position: relative; bottom: 2px; }
+  .page--jp section:first-of-type a { position: relative; bottom: 1px; }
+  .keep-together { white-space: nowrap; }
+
   section + section { margin-top: var(--line); }
-  h2 { font-size: inherit; font-weight: 600; line-height: inherit; }
+  h2 { font-size: inherit; font-weight: 700; line-height: inherit; }
   ul { list-style: none; }
   li { display: flex; }
   .bullet {
     width: 32px;
     flex-shrink: 0;
     color: var(--blue);
-    font-size: 24px;
+    font: 400 17px/var(--line) var(--japanese);
   }
+  .page--en .bullet { translate: 0 -2px; }
   .app { width: 124px; flex-shrink: 0; }
   .desc { flex: 1; min-width: 0; }
-  section:first-of-type p { max-width: 466px; }
-  .new { padding-left: 16px; color: var(--red); font-weight: 600; white-space: nowrap; }
+  .new { padding-left: 16px; color: var(--red); font-weight: 500; white-space: nowrap; }
   .actions p { display: flex; flex-wrap: wrap; column-gap: 10px; }
 
   a {
     color: var(--blue);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: underline 1px;
     text-underline-position: from-font;
   }
@@ -126,8 +145,14 @@
     background: linear-gradient(90deg in oklab, #282D3700 0%, #282D370D 42%, #282D3721 50%, #282D370D 58%, #282D3700 100%);
   }
 
+  /* Keep the product lists level when the introductions wrap differently. */
+  @media (min-width: 1260px) {
+    section:first-of-type { min-height: calc(4 * var(--line)); }
+  }
+
   /* Tablet: just the English page */
   @media (max-width: 1259px) {
+    body { padding-inline: 24px; }
     .page--jp, .gutter { display: none; }
   }
 
@@ -138,13 +163,16 @@
     .page {
       width: 100%;
       min-height: 100vh;
-      padding: 125px 16px 80px 20px;
-      font-size: 17px;
+      padding: 90px 16px 80px 20px;
+      font-size: clamp(20px, 5.75vw, 22px);
     }
+    .page--en section { translate: 0 1px; }
+    .page--en section:first-of-type p { text-wrap: balance; }
+    ul, .actions { font-size: clamp(18px, 5.25vw, 20px); }
     .head { left: 20px; right: 16px; }
-    .bullet { width: 16px; font-size: 18px; }
-    .app { width: 92px; }
-    .new { padding-left: 8px; }
+    .bullet { width: 16px; font-size: 16px; }
+    .app { width: min(24vw, 92px); }
+    .new { padding-left: 6px; }
   }
 </style>
 </head>
@@ -161,11 +189,11 @@
     </header>
 
     <section>
-      <p>Hi, I’m Ajay — a software engineer who’s lived in New York, Seattle, Japan, Vietnam and Thailand. I’m fluent in English and Japanese, and I’ve worked with <a href="https://500.co/">500&nbsp;Startups</a> and <a href="https://www.techstars.com/">Techstars</a>.</p>
+      <p>Hi, I’m Ajay, a software engineer.<br>I’ve lived in New&nbsp;York, Seattle, Japan, Vietnam and Thailand. I speak English and Japanese fluently. I’ve worked with <a href="https://500.co/">500&nbsp;Startups</a> and <a href="https://www.techstars.com/">Techstars</a>.</p>
     </section>
 
     <section>
-      <h2>Apps</h2>
+      <h2>Products</h2>
       <ul>
         <li><span class="bullet">・</span><span class="app"><a href="https://fantrance.com">Fantrance</a></span><span class="desc">Fans meet athletes<span class="new">← new!</span></span></li>
         <li><span class="bullet">・</span><span class="app"><a href="https://www.maile.app">MAILE</a></span><span>AI email writing</span></li>
@@ -194,11 +222,11 @@
     </header>
 
     <section>
-      <p>こんにちは、ソフトウェアエンジニアの<br>アジェイです。ニューヨーク、シアトル、<br>日本、ベトナム、タイで暮らしてきました。<br>日本語と英語が話せ、<a href="https://500.co/">500&nbsp;Startups</a> や<br><a href="https://www.techstars.com/">Techstars</a> でも働いてきました。</p>
+      <p>こんにちは、ソフトウェアエンジニアのアジェイです。<span class="keep-together">ニューヨーク</span>、シアトル、日本、ベトナム、タイで<span class="keep-together">暮らしてきました。</span>日本語と英語が話せ、<span class="keep-together"><a href="https://500.co/">500&nbsp;Startups</a> や <a href="https://www.techstars.com/">Techstars</a></span> でも働いてきました。</p>
     </section>
 
     <section>
-      <h2>アプリ</h2>
+      <h2>プロダクト</h2>
       <ul>
         <li><span class="bullet">・</span><span class="app"><a href="https://fantrance.com">Fantrance</a></span><span class="desc">推しの選手とつながる<span class="new">← 最新!</span></span></li>
         <li><span class="bullet">・</span><span class="app"><a href="https://www.maile.app">MAILE</a></span><span>AIでメール作成</span></li>
